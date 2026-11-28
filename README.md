@@ -21,11 +21,15 @@ assets/js/main.js       Small progressive enhancement (site works without JS)
 assets/fonts, assets/img
 ```
 
-## Deploy (shared hosting, e.g. Hostinger / cPanel)
+## Deploy
 
-1. Upload **everything in this repo** (including `.htaccess` and `.well-known/`) into `public_html/`.
-2. Turn on the free SSL certificate for `hillsstudio.in` and `www.hillsstudio.in` in the hosting panel.
-3. Open https://hillsstudio.in — http and www redirect automatically.
+Hosted on **GitHub Pages** (free, automatic SSL, global CDN).
+
+- Every push to `main` goes live at https://hillsstudio.in within about a minute.
+- DNS (Hostinger): four `A` records for `@` → 185.199.108.153 / .109 / .110 / .111, and `CNAME www` → `hillsstudio.github.io`.
+- `CNAME` file holds the custom domain. `.nojekyll` makes sure `.well-known/` is served.
+- The domain is verified in the HillsStudio GitHub account, so no other account can claim it.
+- `.htaccess` and `_headers` are only used if the site ever moves to Apache/LiteSpeed or Cloudflare/Netlify.
 
 ## Updating CSS/JS
 
