@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hills Studio — Software, crafted in the hills</title>
   <meta name="description" content="Hills Studio is an AI-led product studio from Lucknow, India. We build Trade Mirror AI, OneCampus, OneFit, OneCoach, Ambient AI, Autumn Hollow and 30+ everyday mobile apps.">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#0b0a1f">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://hillsstudio.in/">
 
@@ -28,8 +28,8 @@
 
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=5">
-  <script src="/assets/js/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=6">
+  <script src="/assets/js/site.js?v=6" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Hills Studio","url":"https://hillsstudio.in/","logo":"https://hillsstudio.in/assets/img/logo.svg","email":"admin@onecampus.space","address":{"@type":"PostalAddress","addressLocality":"Lucknow","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}
@@ -46,6 +46,7 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   </svg>
 
+  <div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
@@ -67,7 +68,7 @@
 
   <main id="main">
     <!-- HERO: a rendered landscape at dusk -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" data-atmos="dusk" aria-labelledby="hero-title">
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__fallback"></div>
         <canvas id="scene"></canvas>
@@ -91,7 +92,7 @@
     </section>
 
     <!-- STATEMENT -->
-    <section class="statement" id="statement" aria-label="About Hills Studio">
+    <section class="statement" id="statement" data-atmos="night" aria-label="About Hills Studio">
       <p class="statement__text" id="statementText">Hills Studio is a small, independent studio in Lucknow. We use AI every day to design, write and test our software, and we build it into what we ship, so a few people can make products that feel like the work of many.</p>
       <dl class="figures">
         <div><dt>1</dt><dd>Live platform running real schools</dd></div>
@@ -108,7 +109,7 @@
       </header>
 
       <!-- Trade Mirror AI -->
-      <article class="chapter chapter--tm reveal" id="trademirror" aria-labelledby="tm-title">
+      <article class="chapter chapter--tm reveal" id="trademirror" data-atmos="amber" aria-labelledby="tm-title">
         <div class="chapter__text">
           <p class="status"><span class="dot dot--amber"></span>In development · 2027</p>
           <h3 id="tm-title">Trade Mirror AI</h3>
@@ -139,7 +140,7 @@
       </article>
 
       <!-- OneCampus -->
-      <article class="chapter chapter--oc reveal" aria-labelledby="oc-title">
+      <article class="chapter chapter--oc reveal" data-atmos="teal" aria-labelledby="oc-title">
         <div class="chapter__text">
           <p class="status"><span class="dot dot--green"></span>Live · used by schools today</p>
           <h3 id="oc-title">OneCampus</h3>
@@ -168,7 +169,7 @@
       </article>
 
       <!-- Ambient AI -->
-      <article class="chapter chapter--amb reveal" aria-labelledby="amb-title">
+      <article class="chapter chapter--amb reveal" data-atmos="violet" aria-labelledby="amb-title">
         <div class="chapter__text">
           <p class="status"><span class="dot dot--violet"></span>Private beta</p>
           <h3 id="amb-title">Ambient AI</h3>
@@ -182,7 +183,7 @@
         </div>
       </article>
 
-      <div class="more">
+      <div class="more" data-atmos="mix">
         <article class="mini reveal"><p class="status"><span class="dot dot--green"></span>Ready</p><h3>OneFit</h3><p>The command centre for gyms and fitness studios — members, plans and renewals in one place.</p><p class="mini__meta">From ₹499 / month</p></article>
         <article class="mini reveal"><p class="status"><span class="dot dot--amber"></span>In development</p><h3>OneCoach</h3><p>Batches, students, tests and fees for coaching institutes, on the OneCampus engine.</p><p class="mini__meta">Launching 2027</p></article>
         <article class="mini reveal"><p class="status"><span class="dot dot--rose"></span>In production · UE5</p><h3>Autumn Hollow</h3><p>A cinematic story journey with friends, family and a loved one, through a foggy autumn village.</p><p class="mini__meta">PC · Android</p></article>
@@ -191,7 +192,7 @@
     </section>
 
     <!-- STUDIO -->
-    <section class="studio" id="studio" aria-labelledby="studio-title">
+    <section class="studio" id="studio" data-atmos="rose" aria-labelledby="studio-title">
       <header class="head">
         <p class="label">The studio</p>
         <h2 id="studio-title">Small team. <em>AI-led</em> engineering.</h2>
@@ -206,7 +207,7 @@
     </section>
 
     <!-- ROADMAP -->
-    <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
+    <section class="roadmap" id="roadmap" data-atmos="blue" aria-labelledby="roadmap-title">
       <header class="head">
         <p class="label">Roadmap</p>
         <h2 id="roadmap-title">Where we're <em>headed</em>.</h2>
@@ -220,8 +221,8 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__sky" aria-hidden="true"></div>
+    <section class="contact" id="contact" data-atmos="dusk" aria-labelledby="contact-title">
+      <div class="contact__sky" aria-hidden="true"><canvas id="scene2"></canvas></div>
       <div class="contact__inner reveal">
         <h2 id="contact-title">Let's build something <em>remarkable</em>.</h2>
         <p>A school, a gym, a trading desk or a big idea — tell us what you need. We usually reply within a day.</p>
