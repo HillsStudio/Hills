@@ -18,6 +18,8 @@ assets/css/base.css     Shared design tokens + components
 assets/css/mobile.css   Mobile & tablet layout (< 960px) — app-style, bottom tab bar, swipe deck
 assets/css/desktop.css  Desktop layout (≥ 960px) — floating nav, bento grid
 assets/js/main.js       Small progressive enhancement (site works without JS)
+assets/css/cinema.css   Cinematic layer: hero light network, the film, Trade Mirror AI
+assets/js/cinema.js     Canvas animations for the above (paused off-screen, off for reduced motion)
 assets/fonts, assets/img
 ```
 

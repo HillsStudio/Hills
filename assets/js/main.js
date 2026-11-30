@@ -41,7 +41,7 @@
   }
 
   // Active section highlight for the mobile tab bar and desktop nav
-  var map = { top: "top", products: "products", apps: "products", studio: "studio", roadmap: "studio", contact: "contact" };
+  var map = { top: "top", film: "top", products: "products", trademirror: "products", apps: "products", studio: "studio", roadmap: "studio", contact: "contact" };
   var tabs = doc.querySelectorAll(".tabbar a");
   var navLinks = doc.querySelectorAll(".topnav a");
   var spy = new IntersectionObserver(function (entries) {
