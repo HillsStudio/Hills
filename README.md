@@ -14,12 +14,12 @@ privacy.html          Privacy policy (also usable as the Play Store privacy URL)
 .htaccess             HTTPS redirect, www→apex, security headers, caching (Apache/LiteSpeed)
 _headers              Same security headers for Cloudflare Pages / Netlify
 robots.txt, sitemap.xml, site.webmanifest, favicon.ico, .well-known/security.txt
-assets/css/base.css     Shared design tokens + components
+assets/css/base.css     Tokens + components for privacy.html and 404.html
 assets/css/mobile.css   Mobile & tablet layout (< 960px) — app-style, bottom tab bar, swipe deck
 assets/css/desktop.css  Desktop layout (≥ 960px) — floating nav, bento grid
 assets/js/main.js       Small progressive enhancement (site works without JS)
-assets/css/cinema.css   Cinematic layer: hero light network, the film, Trade Mirror AI
-assets/js/cinema.js     Canvas animations for the above (paused off-screen, off for reduced motion)
+assets/css/site.css     Homepage styles (index.html)
+assets/js/site.js       Homepage: WebGL rendered landscape hero, product visuals (paused off-screen, still under reduced motion)
 assets/fonts, assets/img
 ```
 
