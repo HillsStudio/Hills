@@ -9,6 +9,7 @@ That keeps it fast and leaves almost nothing to attack (no SQL, no forms, no API
 
 ```
 index.html            Home page
+services.html         Client services page (websites, apps, AI)
 privacy.html          Privacy policy (also usable as the Play Store privacy URL)
 404.html              Not-found page
 .htaccess             HTTPS redirect, www→apex, security headers, caching (Apache/LiteSpeed)
