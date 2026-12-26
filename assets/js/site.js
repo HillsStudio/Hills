@@ -256,7 +256,14 @@
 
     var rt, lastT = 0;
     build();
-    win.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { build(); draw(lastT); }, 150); });
+    // Guard against mobile URL-bar height-only resize clearing the canvas mid-scroll
+    win.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        var r = c.getBoundingClientRect(), nw = Math.round(r.width), nh = Math.round(r.height);
+        if (Math.abs(nw - W) > 4 || Math.abs(nh - H) > 150) { build(); draw(lastT); }
+      }, 180);
+    });
     onScreenLoop(c, function (t) { lastT = t; draw(t); });
   }
 
@@ -296,36 +303,11 @@
       if (tk) return; tk = true;
       requestAnimationFrame(function () {
         var p = clamp(win.scrollY / win.innerHeight, 0, 1);
-        hc.style.transform = "translateY(" + (-p * 64) + "px)";
-        hc.style.opacity = String(clamp(1 - p * 1.15, 0, 1));
+        hc.style.transform = "translate3d(0," + (-p * 56).toFixed(1) + "px,0)";
+        hc.style.opacity = clamp(1 - p * 1.15, 0, 1).toFixed(3);
         tk = false;
       });
     }, { passive: true });
-  })();
-
-  /* ---------- Living atmosphere palette shift ---------- */
-  (function () {
-    if (!("IntersectionObserver" in win)) return;
-    var moods = {
-      dusk: ["#00d2ff", "#7c4dff", "#ff6e4a"],
-      night: ["#1b5bff", "#6e4aff", "#00d2ff"],
-      amber: ["#ff9f43", "#00d2ff", "#6b4eff"],
-      teal: ["#00e5ff", "#2f6bff", "#7b4dff"],
-      violet: ["#8f6bff", "#00d2ff", "#c44dff"],
-      ember: ["#ff6e4a", "#a33a5c", "#1b2858"],
-      emerald: ["#2ff0a6", "#00d2ff", "#3b6dff"],
-      mix: ["#2ff0a6", "#8f6bff", "#ffb85c"],
-      blue: ["#2979ff", "#00e5ff", "#7b4dff"]
-    };
-    var root = doc.documentElement;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var m = moods[e.target.getAttribute("data-atmos")]; if (!m) return;
-        root.style.setProperty("--c1", m[0]); root.style.setProperty("--c2", m[1]); root.style.setProperty("--c3", m[2]);
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    doc.querySelectorAll("[data-atmos]").forEach(function (el) { io.observe(el); });
   })();
 
   /* ---------- Statement: words light up as you scroll ---------- */
@@ -354,7 +336,10 @@
   (function () {
     var c = $("tmChart"); if (!c) return;
     var ctx = c.getContext("2d"), size = fit2d(c);
-    win.addEventListener("resize", function () { size = fit2d(c); });
+    win.addEventListener("resize", function () {
+      var r = c.getBoundingClientRect();
+      if (Math.abs(Math.round(r.width) - size.w) > 4) size = fit2d(c);
+    });
     var data = [], v = 24318.4, open = v, pushed = 0, priceEl = $("tmPrice"), deltaEl = $("tmDelta");
     for (var i = 0; i < 42; i++) { v += rand(-15, 17); data.push(v); }
     var notes = [
@@ -411,7 +396,10 @@
   (function () {
     var c = $("orb"); if (!c) return;
     var ctx = c.getContext("2d"), size = fit2d(c);
-    win.addEventListener("resize", function () { size = fit2d(c); });
+    win.addEventListener("resize", function () {
+      var r = c.getBoundingClientRect();
+      if (Math.abs(Math.round(r.width) - size.w) > 4) size = fit2d(c);
+    });
     var lines = [
       "“Summarise today's emails and draft the replies.”",
       "“Open the sales dashboard on my second screen.”",
@@ -492,7 +480,10 @@
     var ctx = c.getContext("2d"), size = fit2d(c);
     var rnd = seeded(91), embers = [];
     for (var i = 0; i < 36; i++) embers.push([rnd(), rnd(), rnd() * 1.8 + .5, rnd() * 6.28, rnd() * .4 + .2]);
-    win.addEventListener("resize", function () { size = fit2d(c); });
+    win.addEventListener("resize", function () {
+      var r = c.getBoundingClientRect();
+      if (Math.abs(Math.round(r.width) - size.w) > 4) size = fit2d(c);
+    });
 
     function drawPine(x, baseY, h) {
       ctx.beginPath();
