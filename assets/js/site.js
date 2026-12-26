@@ -342,7 +342,7 @@
     function update() {
       ticking = false;
       var r = p.getBoundingClientRect(), vh = win.innerHeight;
-      var prog = clamp((vh * .86 - r.top) / (r.height + vh * .35), 0, 1);
+      var prog = clamp((vh * .96 - r.top) / (r.height * .85 + vh * .15), 0, 1);
       var n = Math.round(prog * spans.length);
       spans.forEach(function (s, i) { s.classList.toggle("is-lit", i < n); });
     }
