@@ -6,15 +6,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hills Studio — Software, crafted in the hills</title>
-  <meta name="description" content="Hills Studio is an AI-led product studio from Lucknow, India. We build Trade Mirror AI, OneCampus, OneFit, OneCoach, Ambient AI and 30+ everyday apps — and websites and apps for clients.">
-  <meta name="theme-color" content="#0b0a1f">
+  <meta name="description" content="Hills Studio is an AI-led product studio from Lucknow, India. We build Trade Mirror AI, OneCampus, Kyren, Hushmoor, OneFit, OneCoach and 30+ everyday apps — and websites and apps for clients.">
+  <meta name="theme-color" content="#04060e">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://hillsstudio.in/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hills Studio">
   <meta property="og:title" content="Hills Studio — Software, crafted in the hills">
-  <meta property="og:description" content="An AI-led product studio from Lucknow. Trade Mirror AI, OneCampus, Ambient AI and 30+ everyday apps.">
+  <meta property="og:description" content="An AI-led product studio from Lucknow. Trade Mirror AI, OneCampus, Kyren, Hushmoor, OneFit and 30+ everyday apps.">
   <meta property="og:url" content="https://hillsstudio.in/">
   <meta property="og:image" content="https://hillsstudio.in/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=7">
-  <script src="/assets/js/site.js?v=7" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=8">
+  <script src="/assets/js/site.js?v=8" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Hills Studio","url":"https://hillsstudio.in/","logo":"https://hillsstudio.in/assets/img/logo.svg","email":"support@hillsstudio.in","address":{"@type":"PostalAddress","addressLocality":"Lucknow","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}
@@ -44,20 +44,25 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4.5 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="atmos" aria-hidden="true"><i></i><i></i><i></i><b class="grid-floor"></b></div>
+  <div class="progress" aria-hidden="true"><span id="scrollBar"></span></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a class="brand" href="#top" aria-label="Hills Studio home">
-        <img src="/assets/img/logo.svg" width="30" height="30" alt="">
+        <img src="/assets/img/logo.svg" width="28" height="28" alt="">
         <span>Hills Studio</span>
+        <span class="brand__tag">HS//01</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#work">Products</a>
-        <a href="#trademirror">Trade Mirror AI</a>
+        <a href="#kyren">Kyren</a>
+        <a href="#hushmoor">Hushmoor</a>
         <a href="/services.html">Services</a>
         <a href="#studio">Studio</a>
         <a href="#roadmap">Roadmap</a>
@@ -68,15 +73,22 @@
   </header>
 
   <main id="main">
-    <!-- HERO: a rendered landscape at dusk -->
+    <!-- HERO: obsidian terrain with luminous elevation lines -->
     <section class="hero" id="top" data-atmos="dusk" aria-labelledby="hero-title">
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__fallback"></div>
         <canvas id="scene"></canvas>
+        <div class="hero__scan"></div>
         <div class="hero__shade"></div>
       </div>
+
+      <div class="hero__hud" aria-hidden="true">
+        <span class="hud-chip"><i class="dot dot--cyan"></i>2 Live Systems</span>
+        <span class="hud-chip hud-chip--mono">26.8467° N · 80.9462° E</span>
+      </div>
+
       <div class="hero__content">
-        <p class="hero__eyebrow">An AI-led product studio · Lucknow, India</p>
+        <p class="hero__eyebrow"><span class="eyebrow__dot"></span>AI-led product studio · Lucknow, India</p>
         <h1 class="hero__title" id="hero-title">
           <span class="hero__line">Software, crafted</span>
           <span class="hero__line">in the <em>hills</em>.</span>
@@ -84,35 +96,71 @@
         <div class="hero__foot">
           <p class="hero__lede">We build and run our own AI-powered products — and we build websites and apps for businesses like yours.</p>
           <div class="hero__cta">
-            <a class="btn btn--light" href="#work">See our products <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--light" href="#work">Explore products <svg><use href="#i-arrow"/></svg></a>
             <a class="btn btn--glass" href="/services.html">Work with us</a>
           </div>
         </div>
       </div>
-      <a class="hero__scroll" href="#statement" aria-label="Scroll down"><span></span></a>
+      <a class="hero__scroll" href="#ticker" aria-label="Scroll down"><span></span></a>
     </section>
+
+    <!-- SIGNAL TICKER -->
+    <div class="ticker" id="ticker" aria-label="Hills Studio product lineup">
+      <div class="ticker__track">
+        <span><i class="dot dot--cyan"></i>Trade Mirror AI <b>LIVE</b></span>
+        <span><i class="dot dot--cyan"></i>OneCampus <b>LIVE</b></span>
+        <span><i class="dot dot--violet"></i>Kyren <b>PRIVATE BETA</b></span>
+        <span><i class="dot dot--ember"></i>Hushmoor <b>UE5</b></span>
+        <span><i class="dot dot--green"></i>OneFit <b>READY</b></span>
+        <span><i class="dot dot--amber"></i>OneCoach <b>2027</b></span>
+        <span><i class="dot dot--amber"></i>The Pocket Collection <b>30+ APPS</b></span>
+        <span aria-hidden="true"><i class="dot dot--cyan"></i>Trade Mirror AI <b>LIVE</b></span>
+        <span aria-hidden="true"><i class="dot dot--cyan"></i>OneCampus <b>LIVE</b></span>
+        <span aria-hidden="true"><i class="dot dot--violet"></i>Kyren <b>PRIVATE BETA</b></span>
+        <span aria-hidden="true"><i class="dot dot--ember"></i>Hushmoor <b>UE5</b></span>
+        <span aria-hidden="true"><i class="dot dot--green"></i>OneFit <b>READY</b></span>
+        <span aria-hidden="true"><i class="dot dot--amber"></i>OneCoach <b>2027</b></span>
+        <span aria-hidden="true"><i class="dot dot--amber"></i>The Pocket Collection <b>30+ APPS</b></span>
+      </div>
+    </div>
 
     <!-- STATEMENT -->
     <section class="statement" id="statement" data-atmos="night" aria-label="About Hills Studio">
+      <p class="statement__tag">SYS.OVERVIEW // HILLS STUDIO</p>
       <p class="statement__text" id="statementText">Hills Studio is a small, independent studio in Lucknow. We use AI every day to design, write and test our software, and we build it into what we ship, so a few people can make products that feel like the work of many.</p>
       <dl class="figures">
-        <div><dt>2</dt><dd>Live platforms — OneCampus &amp; Trade Mirror AI</dd></div>
-        <div><dt>7</dt><dd>Products in motion</dd></div>
-        <div><dt>30+</dt><dd>Everyday apps, built</dd></div>
+        <div class="hud-frame">
+          <span class="figures__idx">01 // LIVE</span>
+          <dt>2</dt>
+          <dd>Live platforms — OneCampus &amp; Trade Mirror AI</dd>
+        </div>
+        <div class="hud-frame">
+          <span class="figures__idx">02 // ACTIVE</span>
+          <dt>7</dt>
+          <dd>Products in motion</dd>
+        </div>
+        <div class="hud-frame">
+          <span class="figures__idx">03 // SUITE</span>
+          <dt>30+</dt>
+          <dd>Everyday apps, built</dd>
+        </div>
       </dl>
     </section>
 
     <!-- WORK -->
     <section class="work" id="work" aria-labelledby="work-title">
       <header class="head">
-        <p class="label">Products</p>
+        <p class="label">Products · 05 Core Systems + Lab</p>
         <h2 id="work-title">Things we build <em>and run</em>.</h2>
       </header>
 
-      <!-- Trade Mirror AI -->
+      <!-- 01 Trade Mirror AI -->
       <article class="chapter chapter--tm reveal" id="trademirror" data-atmos="amber" aria-labelledby="tm-title">
         <div class="chapter__text">
-          <p class="status"><span class="dot dot--green"></span>Live · trademirror.hillsstudio.in</p>
+          <div class="chapter__meta">
+            <span class="chapter__idx">01</span>
+            <p class="status"><span class="dot dot--cyan"></span>Live · trademirror.hillsstudio.in</p>
+          </div>
           <h3 id="tm-title">Trade Mirror AI</h3>
           <p class="chapter__lede">Find out exactly where your trading money is leaking — in rupees, in about 60 seconds. Trade Mirror AI reads your trades and habits, then shows you the patterns and blind spots behind your losses, in plain language.</p>
           <ul class="ticks">
@@ -123,11 +171,12 @@
           </ul>
           <a class="btn btn--light" href="https://trademirror.hillsstudio.in" target="_blank" rel="noopener noreferrer">Open Trade Mirror AI <svg><use href="#i-out"/></svg></a>
         </div>
-        <div class="chapter__visual" aria-hidden="true">
+        <div class="chapter__visual hud-frame" aria-hidden="true">
+          <div class="hud-top"><span>TM.DIAGNOSTIC // STREAM</span><span>ENC-AES</span></div>
           <div class="phone">
             <div class="phone__screen">
-              <div class="phone__top"><span><img src="/assets/img/logo.svg" width="16" height="16" alt="">Trade Mirror AI</span><span class="phone__live">Live</span></div>
-              <p class="phone__sym">NIFTY 50</p>
+              <div class="phone__top"><span><img src="/assets/img/logo.svg" width="16" height="16" alt="">Trade Mirror AI</span><span class="phone__live">LIVE</span></div>
+              <p class="phone__sym">NIFTY 50 · INTRADAY</p>
               <p class="phone__price"><span id="tmPrice">24,318.40</span><span class="phone__delta" id="tmDelta">+0.42%</span></p>
               <canvas id="tmChart"></canvas>
               <div class="phone__insight">
@@ -140,10 +189,13 @@
         </div>
       </article>
 
-      <!-- OneCampus -->
-      <article class="chapter chapter--oc reveal" data-atmos="teal" aria-labelledby="oc-title">
+      <!-- 02 OneCampus -->
+      <article class="chapter chapter--oc reveal" id="onecampus" data-atmos="teal" aria-labelledby="oc-title">
         <div class="chapter__text">
-          <p class="status"><span class="dot dot--green"></span>Live · onecampus.space</p>
+          <div class="chapter__meta">
+            <span class="chapter__idx">02</span>
+            <p class="status"><span class="dot dot--cyan"></span>Live · onecampus.space</p>
+          </div>
           <h3 id="oc-title">OneCampus</h3>
           <p class="chapter__lede">Run a whole school from one place — attendance, exams, fees, parents, library, transport and hostel — with a built-in AI assistant for staff, and every school's data kept fully separate.</p>
           <p class="price"><strong>₹100</strong> per student, per year · no setup cost · Android app included</p>
@@ -152,9 +204,10 @@
             <a class="btn btn--glass" href="https://onecampus.space/#demo" target="_blank" rel="noopener noreferrer">Book a free demo</a>
           </div>
         </div>
-        <div class="chapter__visual" aria-hidden="true">
+        <div class="chapter__visual hud-frame" aria-hidden="true">
+          <div class="hud-top"><span>OC.KERNEL // MULTI-TENANT</span><span>ISOLATED</span></div>
           <div class="dash">
-            <div class="dash__bar"><i></i><i></i><i></i><span>OneCampus · Dashboard</span></div>
+            <div class="dash__bar"><i></i><i></i><i></i><span>OneCampus · Command Console</span></div>
             <div class="dash__grid">
               <div class="dash__card dash__card--wide"><b>Today's attendance</b><span class="dash__big">94.2%</span><svg class="dash__spark" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 30 L20 26 L40 28 L60 18 L80 22 L100 12 L120 16 L140 8 L160 12 L180 6 L200 8"/></svg></div>
               <div class="dash__card"><b>Students</b><span class="dash__big">248</span></div>
@@ -169,32 +222,116 @@
         </div>
       </article>
 
-      <!-- Ambient AI -->
-      <article class="chapter chapter--amb reveal" data-atmos="violet" aria-labelledby="amb-title">
+      <!-- 03 Kyren -->
+      <article class="chapter chapter--ky reveal" id="kyren" data-atmos="violet" aria-labelledby="ky-title">
         <div class="chapter__text">
-          <p class="status"><span class="dot dot--violet"></span>Private beta</p>
-          <h3 id="amb-title">Ambient AI</h3>
+          <div class="chapter__meta">
+            <span class="chapter__idx">03</span>
+            <p class="status"><span class="dot dot--violet"></span>Private beta</p>
+          </div>
+          <h3 id="ky-title">Kyren</h3>
           <p class="chapter__lede">An assistant that lives on your desktop. It listens, reads your gestures, keeps a live dashboard in view and carries out real tasks for you. A public edition is planned.</p>
+          <ul class="cap-row" aria-label="Kyren capabilities">
+            <li>Voice control</li>
+            <li>Hand gestures</li>
+            <li>Live HUD</li>
+            <li>Task automation</li>
+          </ul>
         </div>
-        <div class="chapter__visual" aria-hidden="true">
+        <div class="chapter__visual hud-frame" aria-hidden="true">
+          <div class="hud-top"><span>KYREN.CORE // NEURAL LINK</span><span>STANDBY</span></div>
           <div class="voice">
             <canvas id="orb"></canvas>
+            <div class="voice__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p class="voice__said" id="voiceSaid">“Summarise today's emails and draft the replies.”</p>
+          </div>
+          <p class="note">Conceptual interface</p>
+        </div>
+      </article>
+
+      <!-- 04 Hushmoor -->
+      <article class="chapter chapter--hm reveal" id="hushmoor" data-atmos="ember" aria-labelledby="hm-title">
+        <div class="chapter__text">
+          <div class="chapter__meta">
+            <span class="chapter__idx">04</span>
+            <p class="status"><span class="dot dot--ember"></span>In production · UE5</p>
+          </div>
+          <h3 id="hm-title">Hushmoor</h3>
+          <p class="chapter__lede">A cinematic story journey with friends, family and a loved one, through a foggy autumn village.</p>
+          <ul class="cap-row" aria-label="Hushmoor details">
+            <li>Unreal Engine 5</li>
+            <li>PC · Android</li>
+            <li>Story-driven</li>
+          </ul>
+        </div>
+        <div class="chapter__visual chapter__visual--game hud-frame" aria-hidden="true">
+          <div class="hud-top"><span>HM.WORLD // UE5 SCENE</span><span>FOG · DUSK</span></div>
+          <div class="game-stage">
+            <canvas id="hmScene"></canvas>
+            <div class="game-stage__overlay">
+              <span class="game-stage__badge">IN PRODUCTION</span>
+              <p class="game-stage__title">Hushmoor</p>
+              <p class="game-stage__sub">A foggy autumn village · PC · Android</p>
+            </div>
+          </div>
+          <p class="note">Atmospheric concept render</p>
+        </div>
+      </article>
+
+      <!-- 05 OneFit Spotlight -->
+      <article class="spotlight hud-frame reveal" id="onefit" data-atmos="emerald" aria-labelledby="of-title">
+        <div class="spotlight__text">
+          <div class="chapter__meta">
+            <span class="chapter__idx">05</span>
+            <p class="status"><span class="dot dot--green"></span>Ready</p>
+          </div>
+          <h3 id="of-title">OneFit</h3>
+          <p class="chapter__lede">The command centre for gyms and fitness studios — members, plans and renewals in one place.</p>
+          <p class="price"><strong>From ₹499</strong> / month</p>
+          <div class="chapter__ctas">
+            <a class="btn btn--glass" href="#contact">Ask for access <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="spotlight__visual" aria-hidden="true">
+          <div class="gym-hud">
+            <div class="gym-hud__head"><span><svg><use href="#i-pulse"/></svg>OneFit · Studio Ops</span><span class="gym-hud__live">ACTIVE</span></div>
+            <div class="gym-hud__stats">
+              <div><b>Active members</b><span>312</span></div>
+              <div><b>Check-ins today</b><span>87</span></div>
+              <div><b>Renewals due</b><span class="is-amber">14</span></div>
+            </div>
+            <div class="gym-hud__meter">
+              <div class="gym-hud__bar"><i class="bar-1"></i></div>
+              <p><span>Monthly retention</span><strong>91%</strong></p>
+            </div>
+            <div class="gym-hud__rows">
+              <span>Pro Annual · Auto-reminder sent</span>
+              <span>Strength Batch · 18 checked in</span>
+            </div>
           </div>
         </div>
       </article>
 
+      <!-- Remaining products kept clean & unchanged in info -->
       <div class="more" data-atmos="mix">
-        <article class="mini reveal"><p class="status"><span class="dot dot--green"></span>Ready</p><h3>OneFit</h3><p>The command centre for gyms and fitness studios — members, plans and renewals in one place.</p><p class="mini__meta">From ₹499 / month</p></article>
-        <article class="mini reveal"><p class="status"><span class="dot dot--amber"></span>In development</p><h3>OneCoach</h3><p>Batches, students, tests and fees for coaching institutes, on the OneCampus engine.</p><p class="mini__meta">Launching 2027</p></article>
-        <article class="mini reveal"><p class="status"><span class="dot dot--rose"></span>In production · UE5</p><h3>Autumn Hollow</h3><p>A cinematic story journey with friends, family and a loved one, through a foggy autumn village.</p><p class="mini__meta">PC · Android</p></article>
-        <article class="mini reveal"><p class="status"><span class="dot dot--amber"></span>Google Play · this winter</p><h3>The Pocket Collection</h3><p>30+ small, fast apps that each solve one everyday problem — TypeRush, Shrinkr, ScanBolt, DairyDay, CreditKeep, InterestIQ and more.</p><p class="mini__meta">30+ apps</p></article>
+        <article class="mini hud-frame reveal">
+          <div class="mini__top"><p class="status"><span class="dot dot--amber"></span>In development</p><span class="mini__idx">06</span></div>
+          <h3>OneCoach</h3>
+          <p>Batches, students, tests and fees for coaching institutes, on the OneCampus engine.</p>
+          <p class="mini__meta">Launching 2027</p>
+        </article>
+        <article class="mini hud-frame reveal">
+          <div class="mini__top"><p class="status"><span class="dot dot--amber"></span>Google Play · this winter</p><span class="mini__idx">07</span></div>
+          <h3>The Pocket Collection</h3>
+          <p>30+ small, fast apps that each solve one everyday problem — TypeRush, Shrinkr, ScanBolt, DairyDay, CreditKeep, InterestIQ and more.</p>
+          <p class="mini__meta">30+ apps</p>
+        </article>
       </div>
     </section>
 
     <!-- SERVICES TEASER -->
     <section class="teaser" data-atmos="violet" aria-labelledby="teaser-title">
-      <div class="teaser__inner reveal">
+      <div class="teaser__inner hud-frame reveal">
         <p class="label">Now building for clients</p>
         <h2 id="teaser-title">Your website or app, <em>built like ours</em>.</h2>
         <p>The same team and the same AI-led engineering behind OneCampus and Trade Mirror AI — now for your business. Websites, web apps, Android apps and AI automation.</p>
@@ -203,22 +340,29 @@
     </section>
 
     <!-- STUDIO -->
-    <section class="studio" id="studio" data-atmos="rose" aria-labelledby="studio-title">
+    <section class="studio" id="studio" data-atmos="blue" aria-labelledby="studio-title">
       <header class="head">
         <p class="label">The studio</p>
         <h2 id="studio-title">Small team. <em>AI-led</em> engineering.</h2>
       </header>
       <ol class="principles">
-        <li class="reveal"><h3>AI in everything</h3><p>Inside our products, and in how we design, code and test them.</p></li>
-        <li class="reveal"><h3>End to end, in-house</h3><p>Design, backend, apps and support. No outsourcing, no hand-offs.</p></li>
-        <li class="reveal"><h3>Security first</h3><p>Isolated customer data, encrypted connections and hardened endpoints by default.</p></li>
-        <li class="reveal"><h3>Priced for India</h3><p>Honest pricing that a 200-student school or a local gym can afford.</p></li>
+        <li class="hud-frame reveal"><span class="principles__num">01</span><h3>AI in everything</h3><p>Inside our products, and in how we design, code and test them.</p></li>
+        <li class="hud-frame reveal"><span class="principles__num">02</span><h3>End to end, in-house</h3><p>Design, backend, apps and support. No outsourcing, no hand-offs.</p></li>
+        <li class="hud-frame reveal"><span class="principles__num">03</span><h3>Security first</h3><p>Isolated customer data, encrypted connections and hardened endpoints by default.</p></li>
+        <li class="hud-frame reveal"><span class="principles__num">04</span><h3>Priced for India</h3><p>Honest pricing that a 200-student school or a local gym can afford.</p></li>
       </ol>
-      <p class="stack">Applied AI · Java &amp; Spring Boot · PostgreSQL · React &amp; TypeScript · Android · Unreal Engine 5</p>
+      <ul class="stack" aria-label="Technology stack">
+        <li>Applied AI</li>
+        <li>Java &amp; Spring Boot</li>
+        <li>PostgreSQL</li>
+        <li>React &amp; TypeScript</li>
+        <li>Android</li>
+        <li>Unreal Engine 5</li>
+      </ul>
     </section>
 
     <!-- ROADMAP -->
-    <section class="roadmap" id="roadmap" data-atmos="blue" aria-labelledby="roadmap-title">
+    <section class="roadmap" id="roadmap" data-atmos="teal" aria-labelledby="roadmap-title">
       <header class="head">
         <p class="label">Roadmap</p>
         <h2 id="roadmap-title">Where we're <em>headed</em>.</h2>
@@ -227,7 +371,7 @@
         <li class="reveal"><p class="road__when">Now</p><h3>OneCampus &amp; Trade Mirror AI are live</h3><p>Schools and traders use them today. We now build for clients too.</p></li>
         <li class="reveal"><p class="road__when">This winter</p><h3>Google Play launch</h3><p>The Pocket Collection — 30+ apps — goes live.</p></li>
         <li class="reveal"><p class="road__when">2027</p><h3>OneCoach &amp; OneFit rollout</h3><p>A platform for coaching institutes, and OneFit in more gyms.</p></li>
-        <li class="reveal"><p class="road__when">Next</p><h3>Ambient AI &amp; Autumn Hollow</h3><p>A public edition of our assistant and the first playable chapter.</p></li>
+        <li class="reveal"><p class="road__when">Next</p><h3>Kyren &amp; Hushmoor</h3><p>A public edition of our assistant and the first playable chapter.</p></li>
       </ol>
     </section>
 
@@ -235,6 +379,7 @@
     <section class="contact" id="contact" data-atmos="dusk" aria-labelledby="contact-title">
       <div class="contact__sky" aria-hidden="true"><canvas id="scene2"></canvas></div>
       <div class="contact__inner reveal">
+        <p class="label label--center">Open channel</p>
         <h2 id="contact-title">Let's build something <em>remarkable</em>.</h2>
         <p>A website, an app, a school, a gym or a big idea — tell us what you need. We usually reply within a day.</p>
         <div class="contact__ctas">
