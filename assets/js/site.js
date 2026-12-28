@@ -596,6 +596,20 @@
     io.observe(a);
   })();
 
+  /* ---------- Pricing strips: a link to a strip, or to a product that names one, opens it ---------- */
+  (function () {
+    function openFor(hash) {
+      var t = hash && hash.length > 1 && $(hash.slice(1)); if (!t) return;
+      var d = t.matches("details.pricing") ? t : $(t.getAttribute("data-opens"));
+      if (d) d.open = true;
+    }
+    doc.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute("href"));
+    });
+    win.addEventListener("hashchange", function () { openFor(location.hash); });
+    openFor(location.hash);
+  })();
+
   /* ---------- Reveal on scroll ---------- */
   if (!reduce && "IntersectionObserver" in win) {
     var vh = win.innerHeight;

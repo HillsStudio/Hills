@@ -28,8 +28,8 @@
 
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=11">
-  <script src="/assets/js/site.js?v=11" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=12">
+  <script src="/assets/js/site.js?v=12" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Hills Studio","url":"https://hillsstudio.in/","logo":"https://hillsstudio.in/assets/img/logo.svg","email":"support@hillsstudio.in","address":{"@type":"PostalAddress","addressLocality":"Lucknow","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}
@@ -170,6 +170,7 @@
           </div>
           <h3 id="tm-title">Trade Mirror AI</h3>
           <p class="chapter__lede">Find out exactly where your trading money is leaking — in rupees, in about 60 seconds. Trade Mirror AI reads your trades and habits, then shows you the patterns and blind spots behind your losses, in plain language.</p>
+          <p class="chapter__more">You upload the tradebook your broker gives you. It looks only at your own past trades and never tells you what to buy or sell.</p>
           <ul class="ticks">
             <li><svg><use href="#i-check"/></svg>AI trade journal</li>
             <li><svg><use href="#i-check"/></svg>Pattern &amp; habit insights</li>
@@ -205,7 +206,14 @@
           </div>
           <h3 id="oc-title">OneCampus</h3>
           <p class="chapter__lede">Run a whole school from one place — attendance, exams, fees, parents, library, transport and hostel — with a built-in AI assistant for staff, and every school's data kept fully separate.</p>
-          <p class="price"><strong>₹100</strong> per student, per year · no setup cost · Android app included</p>
+          <p class="chapter__more">The office, teachers, parents and students each get their own login and see only what their role allows. It opens in any browser, and there is an Android app too.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Attendance in a few taps, seen by parents the same day</li>
+            <li><svg><use href="#i-check"/></svg>Exams, hall tickets and printable report cards</li>
+            <li><svg><use href="#i-check"/></svg>Fee installments, instant receipts and clear dues</li>
+            <li><svg><use href="#i-check"/></svg>Timetables, homework, notices and parent messages</li>
+            <li><svg><use href="#i-check"/></svg>Transfer and bonafide certificates, and import from Excel</li>
+          </ul>
           <div class="chapter__ctas">
             <a class="btn btn--light" href="https://onecampus.space" target="_blank" rel="noopener noreferrer">Visit OneCampus <svg><use href="#i-out"/></svg></a>
             <a class="btn btn--glass" href="https://onecampus.space/#demo" target="_blank" rel="noopener noreferrer">Book a free demo</a>
@@ -229,8 +237,19 @@
         </div>
       </article>
 
+      <details class="pricing pricing--oc" id="onecampus-pricing">
+        <summary><span class="pricing__label"><span class="vh">OneCampus </span>Pricing</span><span class="pricing__price"><strong>₹100</strong> per student, per year</span><span class="pricing__hint" aria-hidden="true"><span>See what you get</span><span>Close</span></span></summary>
+        <div class="pricing__body">
+          <p class="pricing__text">A school with 200 students pays ₹20,000 a year.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>No setup cost</li>
+            <li><svg><use href="#i-check"/></svg>Android app included</li>
+          </ul>
+        </div>
+      </details>
+
       <!-- 03 OneTrigger -->
-      <article class="chapter chapter--ot reveal" id="onetrigger" data-atmos="ember" aria-labelledby="ot-title">
+      <article class="chapter chapter--ot reveal" id="onetrigger" data-opens="onetrigger-plans" data-atmos="ember" aria-labelledby="ot-title">
         <div class="chapter__text">
           <div class="chapter__meta">
             <span class="chapter__idx">03</span>
@@ -268,45 +287,47 @@
       </div>
 
       <!-- OneTrigger plans: the only place on the site that holds these prices -->
-      <section class="plans" id="onetrigger-plans" aria-labelledby="ot-plans-title">
-        <h4 class="plans__title" id="ot-plans-title">OneTrigger plans</h4>
-        <ul class="plans__grid">
-          <li class="plan hud-frame reveal">
-            <h5>Basic</h5>
-            <p class="plan__price"><strong>₹999</strong> / month</p>
-            <p class="plan__lede">Everyday messages, handled.</p>
-            <ul>
-              <li><svg><use href="#i-check"/></svg>Ready-made workflows</li>
-              <li><svg><use href="#i-check"/></svg>Bookings in the chat</li>
-              <li><svg><use href="#i-check"/></svg>Booking and fee reminders</li>
-              <li><svg><use href="#i-check"/></svg>Simple customer list</li>
-            </ul>
-            <a class="btn btn--glass" href="mailto:support@hillsstudio.in?subject=OneTrigger%20early%20access%3A%20Basic&amp;body=Hi%20Hills%20Studio%2C%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AKind%20of%20business%3A%20%0D%0ACity%3A%20%0D%0APlan%3A%20Basic%0D%0A">Ask about Basic</a>
-          </li>
-          <li class="plan hud-frame reveal">
-            <h5>Pro</h5>
-            <p class="plan__price"><strong>₹1,999</strong> / month</p>
-            <p class="plan__lede">Everything in Basic, plus:</p>
-            <ul>
-              <li><svg><use href="#i-check"/></svg>AI replies to customer questions</li>
-              <li><svg><use href="#i-check"/></svg>Offer campaigns, sent only to people who agreed</li>
-            </ul>
-            <a class="btn btn--glass" href="mailto:support@hillsstudio.in?subject=OneTrigger%20early%20access%3A%20Pro&amp;body=Hi%20Hills%20Studio%2C%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AKind%20of%20business%3A%20%0D%0ACity%3A%20%0D%0APlan%3A%20Pro%0D%0A">Ask about Pro</a>
-          </li>
-          <li class="plan hud-frame reveal">
-            <h5>Business</h5>
-            <p class="plan__price"><strong>₹2,999</strong> / month</p>
-            <p class="plan__lede">Everything in Pro, plus the full CRM:</p>
-            <ul>
-              <li><svg><use href="#i-check"/></svg>Sales pipeline and deals</li>
-              <li><svg><use href="#i-check"/></svg>Full history for every customer</li>
-              <li><svg><use href="#i-check"/></svg>Tasks, follow-ups and reports</li>
-            </ul>
-            <a class="btn btn--glass" href="mailto:support@hillsstudio.in?subject=OneTrigger%20early%20access%3A%20Business&amp;body=Hi%20Hills%20Studio%2C%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AKind%20of%20business%3A%20%0D%0ACity%3A%20%0D%0APlan%3A%20Business%0D%0A">Ask about Business</a>
-          </li>
-        </ul>
-        <p class="plans__note">Planned launch prices for one business. Meta's WhatsApp message charges are separate and paid straight to Meta. OneTrigger is an independent product by Hills Studio, not affiliated with or endorsed by WhatsApp or Meta.</p>
-      </section>
+      <details class="pricing pricing--ot" id="onetrigger-plans">
+        <summary><span class="pricing__label"><span class="vh">OneTrigger </span>Pricing</span><span class="pricing__price">From <strong>₹999</strong> / month</span><span class="pricing__hint" aria-hidden="true"><span>See plans</span><span>Close</span></span></summary>
+        <div class="pricing__body">
+          <ul class="plans__grid">
+            <li class="plan hud-frame">
+              <h4>Basic</h4>
+              <p class="plan__price"><strong>₹999</strong> / month</p>
+              <p class="plan__lede">Everyday messages, handled.</p>
+              <ul>
+                <li><svg><use href="#i-check"/></svg>Ready-made workflows</li>
+                <li><svg><use href="#i-check"/></svg>Bookings in the chat</li>
+                <li><svg><use href="#i-check"/></svg>Booking and fee reminders</li>
+                <li><svg><use href="#i-check"/></svg>Simple customer list</li>
+              </ul>
+              <a class="btn btn--glass" href="mailto:support@hillsstudio.in?subject=OneTrigger%20early%20access%3A%20Basic&amp;body=Hi%20Hills%20Studio%2C%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AKind%20of%20business%3A%20%0D%0ACity%3A%20%0D%0APlan%3A%20Basic%0D%0A">Ask about Basic</a>
+            </li>
+            <li class="plan hud-frame">
+              <h4>Pro</h4>
+              <p class="plan__price"><strong>₹1,999</strong> / month</p>
+              <p class="plan__lede">Everything in Basic, plus:</p>
+              <ul>
+                <li><svg><use href="#i-check"/></svg>AI replies to customer questions</li>
+                <li><svg><use href="#i-check"/></svg>Offer campaigns, sent only to people who agreed</li>
+              </ul>
+              <a class="btn btn--glass" href="mailto:support@hillsstudio.in?subject=OneTrigger%20early%20access%3A%20Pro&amp;body=Hi%20Hills%20Studio%2C%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AKind%20of%20business%3A%20%0D%0ACity%3A%20%0D%0APlan%3A%20Pro%0D%0A">Ask about Pro</a>
+            </li>
+            <li class="plan hud-frame">
+              <h4>Business</h4>
+              <p class="plan__price"><strong>₹2,999</strong> / month</p>
+              <p class="plan__lede">Everything in Pro, plus the full CRM:</p>
+              <ul>
+                <li><svg><use href="#i-check"/></svg>Sales pipeline and deals</li>
+                <li><svg><use href="#i-check"/></svg>Full history for every customer</li>
+                <li><svg><use href="#i-check"/></svg>Tasks, follow-ups and reports</li>
+              </ul>
+              <a class="btn btn--glass" href="mailto:support@hillsstudio.in?subject=OneTrigger%20early%20access%3A%20Business&amp;body=Hi%20Hills%20Studio%2C%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AKind%20of%20business%3A%20%0D%0ACity%3A%20%0D%0APlan%3A%20Business%0D%0A">Ask about Business</a>
+            </li>
+          </ul>
+          <p class="plans__note">Planned launch prices for one business. Meta's WhatsApp message charges are separate and paid straight to Meta. OneTrigger is an independent product by Hills Studio, not affiliated with or endorsed by WhatsApp or Meta.</p>
+        </div>
+      </details>
 
       <!-- 04 Kyren -->
       <article class="chapter chapter--ky reveal" id="kyren" data-atmos="violet" aria-labelledby="ky-title">
@@ -317,6 +338,7 @@
           </div>
           <h3 id="ky-title">Kyren</h3>
           <p class="chapter__lede">An assistant that lives on your desktop. It listens, reads your gestures, keeps a live dashboard in view and carries out real tasks for you. A public edition is planned.</p>
+          <p class="chapter__more">Hold a hand up to the camera and you can move the pointer, click, scroll or change the volume.</p>
           <ul class="cap-row" aria-label="Kyren capabilities">
             <li>Voice control</li>
             <li>Hand gestures</li>
@@ -373,7 +395,12 @@
           </div>
           <h3 id="of-title">OneFit</h3>
           <p class="chapter__lede">The command centre for gyms and fitness studios — members, plans and renewals in one place.</p>
-          <p class="price"><strong>From ₹499</strong> / month</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Check-in by name or QR code</li>
+            <li><svg><use href="#i-check"/></svg>Fees, dues and renewal reminders on WhatsApp</li>
+            <li><svg><use href="#i-check"/></svg>Class bookings and personal training</li>
+            <li><svg><use href="#i-check"/></svg>Expenses, shop sales and reports</li>
+          </ul>
           <div class="chapter__ctas">
             <a class="btn btn--glass" href="#contact">Ask for access <svg><use href="#i-arrow"/></svg></a>
           </div>
@@ -398,6 +425,16 @@
         </div>
       </article>
 
+      <details class="pricing pricing--of" id="onefit-pricing">
+        <summary><span class="pricing__label"><span class="vh">OneFit </span>Pricing</span><span class="pricing__price">From <strong>₹499</strong> / month</span><span class="pricing__hint" aria-hidden="true"><span>See more</span><span>Close</span></span></summary>
+        <div class="pricing__body">
+          <div class="pricing__row">
+            <p class="pricing__text">What a gym pays depends on the plan it picks. Tell us about your gym and we'll suggest one.</p>
+            <a class="btn btn--glass" href="#contact">Ask for access</a>
+          </div>
+        </div>
+      </details>
+
       <!-- Remaining products kept clean & unchanged in info -->
       <div class="more" data-atmos="mix">
         <article class="mini hud-frame reveal">
@@ -409,7 +446,7 @@
         <article class="mini hud-frame reveal">
           <div class="mini__top"><p class="status"><span class="dot dot--amber"></span>Google Play · this winter</p><span class="mini__idx">08</span></div>
           <h3>The Pocket Collection</h3>
-          <p>30+ small, fast apps that each solve one everyday problem — TypeRush, Shrinkr, ScanBolt, DairyDay, CreditKeep, InterestIQ and more.</p>
+          <p>30+ small, fast apps that each solve one everyday problem — TypeRush, Shrinkr, ScanBolt, DairyDay, CreditKeep, InterestIQ and more. There is a GST calculator, a PDF compressor, a QR scanner and a resume maker among them.</p>
           <p class="mini__meta">30+ apps</p>
         </article>
       </div>
